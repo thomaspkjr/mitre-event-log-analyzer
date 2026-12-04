@@ -16,7 +16,7 @@ def main(file_path):
 
 # Test the main function
 if __name__ == "__main__":
-    file_path = "../sample_logs/sample.csv"
+    file_path = "../sample.logs/sample.csv"
     mapped_events = main(file_path)
     event_ids = load_events(file_path)
     for event_id, mapping in zip(event_ids, mapped_events):
