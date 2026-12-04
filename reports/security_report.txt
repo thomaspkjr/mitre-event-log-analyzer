@@ -1,0 +1,39 @@
+SECURITY ANALYSIS REPORT
+==================================================
+
+Alert: Multiple Failed Logon Attempts
+Tactic: T1110
+Tactic Name: Brute Force
+Severity: High
+Count: 5
+--------------------------------------------------
+Alert: Privileged Group Changes
+Tactic: T1098
+Tactic Name: Account Manipulation
+Severity: High
+Count: 2
+--------------------------------------------------
+Alert: Service Installation Detected
+Tactic: T1050
+Tactic Name: New Service
+Severity: High
+Count: 1
+--------------------------------------------------
+Alert: User Account Changes
+Tactic: T1098
+Tactic Name: Account Manipulation
+Severity: Medium
+Count: 1
+--------------------------------------------------
+Alert: Process Creation
+Tactic: T1059
+Tactic Name: Command and Scripting Interpreter
+Severity: Medium
+Count: 1
+--------------------------------------------------
+Alert: User Account Lockouts
+Tactic: T1078
+Tactic Name: Valid Accounts
+Severity: Medium
+Count: 1
+--------------------------------------------------
