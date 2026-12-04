@@ -2,6 +2,7 @@
 from parser import load_events
 from mitre_mapper import get_mitre_mapping
 from detector import detect_malicious_events
+from report_generator import generate_report
 
 # Create a function to process the events and return a list of mapped events.
 def main(file_path):
@@ -9,8 +10,10 @@ def main(file_path):
     event_ids = load_events(file_path)
     # Detect malicious events and return a list of alerts.
     alerts = detect_malicious_events(event_ids)
-    mapped_events = []
+    # Generate a report based on the detected alerts and save it to a text file.
+    generate_report(alerts, "../reports/security_report.txt")
     # Loop through each event ID and get the corresponding MITRE mapping.
+    mapped_events = []
     for event_id in event_ids:
         mapping = get_mitre_mapping(event_id)
         mapped_events.append(mapping)
