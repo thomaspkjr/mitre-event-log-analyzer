@@ -19,7 +19,7 @@ def main(file_path):
 
 # If this script is run directly, execute the main function and print the results.
 if __name__ == "__main__":
-    file_path = "../sample_logs/sample.csv"
+    file_path = "../sample.logs/sample.csv"
     event_ids = load_events(file_path)
     mapped_events, alerts = main(file_path)
     # Print the detected alerts.
