@@ -3,15 +3,18 @@ from parser import load_events
 from mitre_mapper import get_mitre_mapping
 from detector import detect_malicious_events
 from report_generator import generate_report
+from report_generator import generate_html_report
 
 # Create a function to process the events and return a list of mapped events.
 def main(file_path):
-    # Load the events from the CSV file.
+    # Load the events from the specified file path, which can be either a .evtx or .csv file.
     event_ids = load_events(file_path)
     # Detect malicious events and return a list of alerts.
     alerts = detect_malicious_events(event_ids)
     # Generate a report based on the detected alerts and save it to a text file.
     generate_report(alerts, "../reports/security_report.txt")
+    # Generate an HTML report based on the detected alerts and save it to a specified output file.
+    generate_html_report(alerts, "../reports/security_report.html")
     # Loop through each event ID and get the corresponding MITRE mapping.
     mapped_events = []
     for event_id in event_ids:
@@ -23,7 +26,6 @@ def main(file_path):
 # If this script is run directly, execute the main function and print the results.
 if __name__ == "__main__":
     file_path = "../sample.logs/sample.csv"
-    event_ids = load_events(file_path)
     mapped_events, alerts = main(file_path)
     # Print the detected alerts.
     print("\nDetected Alerts:\n")
